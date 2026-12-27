@@ -2,6 +2,10 @@
 
 A top-down voxel wave survival game. You are a small dragon defending a hoard in the ruins of a castle that fell into a volcano, and you grow larger and stranger after every wave.
 
+### [Download for Windows](https://github.com/BanditBread/cinderling/raw/download/Cinderling-windows.zip)
+
+Unzip and play. No installation, no Godot needed.
+
 ![A young dragon breathing fire at an elite archer on wave 32](docs/wave-32.png)
 
 | | |
@@ -13,12 +17,16 @@ Version 0.3.0. Made with Godot 4.8 (standard version, GDScript).
 
 ## Play on Windows
 
-1. Open the [latest release](../../releases/latest) and download `Cinderling-0.3.0-windows.zip`.
-2. Unzip it and double-click `Cinderling.exe`. There is nothing to install.
+1. **[Download the game](https://github.com/BanditBread/cinderling/raw/download/Cinderling-windows.zip)** (25 MB zip).
+2. Unzip it and double-click `Cinderling.exe`.
+
+That is all you need. There is nothing to install, and you don't need Godot or any of the files listed above.
 
 Windows may say "Windows protected your PC" the first time, because the game isn't signed with a paid certificate. Choose **More info**, then **Run anyway**.
 
-## Open the project
+## Open the project in Godot
+
+Only for looking at the code or changing the game.
 
 1. Download the code with **Code > Download ZIP** and unzip it, or clone the repository.
 2. Get [Godot 4.8](https://godotengine.org/download), the standard version.

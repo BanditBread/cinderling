@@ -1,7 +1,7 @@
 # Godot rebuilds this folder the first time the project is opened
 .godot/
 
-# Exported games go on the Releases page, not in the source
+# Exported games go on the download branch, not in the source
 builds/
 *.exe
 *.zip
