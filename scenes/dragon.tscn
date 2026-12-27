@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/dragon.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/player/dragon_model.gd" id="2"]
+[ext_resource type="Shader" path="res://shaders/voxel.gdshader" id="3"]
+
+[ext_resource type="Shader" path="res://shaders/aim_ring.gdshader" id="4"]
+
+[sub_resource type="ShaderMaterial" id="RingMat"]
+render_priority = 10
+shader = ExtResource("4")
+
+[sub_resource type="PlaneMesh" id="RingMesh"]
+size = Vector2(2, 2)
+
+[sub_resource type="CylinderShape3D" id="Shape"]
+height = 1.6
+radius = 0.52
+
+[sub_resource type="ShaderMaterial" id="FireMat"]
+shader = ExtResource("3")
+shader_parameter/glow_strength = 1.4
+
+[sub_resource type="BoxMesh" id="FireCube"]
+size = Vector3(0.34, 0.34, 0.34)
+
+[sub_resource type="Curve" id="Swell"]
+_data = [Vector2(0, 0.3), 0.0, 3.0, 0, 0, Vector2(0.45, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.25), -1.8, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="SmokeRamp"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.32, 0.24, 0.32, 1, 0.2, 0.17, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="SmokeCube"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="Dragon" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 9
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Flames" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+material_override = SubResource("FireMat")
+emitting = false
+amount = 130
+lifetime = 0.42
+local_coords = false
+mesh = SubResource("FireCube")
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, -0.04, 1)
+spread = 5.5
+gravity = Vector3(0, 1.5, 0)
+initial_velocity_min = 13.0
+initial_velocity_max = 16.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+scale_amount_min = 0.6
+scale_amount_max = 1.3
+scale_amount_curve = SubResource("Swell")
+
+[node name="Smoke" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+material_override = SubResource("FireMat")
+emitting = false
+amount = 14
+lifetime = 0.8
+local_coords = false
+mesh = SubResource("SmokeCube")
+emission_shape = 3
+emission_box_extents = Vector3(0.4, 0.2, 2)
+direction = Vector3(0, 1, 0)
+spread = 20.0
+gravity = Vector3(0, 2, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.6
+scale_amount_curve = SubResource("Swell")
+color_ramp = SubResource("SmokeRamp")
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.6, 0.2, 1)
+light_energy = 0.0
+omni_range = 6.5
+
+[node name="AimRing" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+material_override = SubResource("RingMat")
+mesh = SubResource("RingMesh")

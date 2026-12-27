@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/game_world.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world/arena.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/world/camera_rig.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/world/fx.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/world/wave_director.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/dragon.tscn" id="6"]
+[ext_resource type="Shader" path="res://shaders/outline.gdshader" id="7"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.08, 0.04, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.49, 0.69, 1)
+ambient_light_energy = 0.72
+tonemap_mode = 0
+glow_enabled = true
+glow_intensity = 0.55
+glow_strength = 0.9
+glow_bloom = 0.0
+glow_blend_mode = 1
+glow_hdr_threshold = 1.05
+
+[sub_resource type="ShaderMaterial" id="OutlineMat"]
+render_priority = -100
+shader = ExtResource("7")
+
+[sub_resource type="QuadMesh" id="OutlineQuad"]
+size = Vector2(1, 1)
+
+[node name="World" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -34, 0)
+light_color = Color(1, 0.84, 0.66, 1)
+light_energy = 1.35
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 0.6
+shadow_opacity = 0.85
+directional_shadow_mode = 0
+directional_shadow_max_distance = 80.0
+
+[node name="Arena" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+physics_interpolation_mode = 2
+projection = 1
+current = true
+size = 16.0
+near = 1.0
+far = 90.0
+
+[node name="Outline" type="MeshInstance3D" parent="CameraRig/Camera3D"]
+extra_cull_margin = 16384.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+material_override = SubResource("OutlineMat")
+cast_shadow = 0
+mesh = SubResource("OutlineQuad")
+
+[node name="Dragon" parent="." instance=ExtResource("6")]
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Projectiles" type="Node3D" parent="."]
+
+[node name="Fx" type="Node3D" parent="."]
+script = ExtResource("4")
+
+[node name="WaveDirector" type="Node" parent="."]
+script = ExtResource("5")

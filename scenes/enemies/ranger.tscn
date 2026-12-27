@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/ranger.gd" id="1"]
+
+[sub_resource type="CylinderShape3D" id="Shape"]
+height = 1.6
+radius = 0.32
+
+[node name="Ranger" type="CharacterBody3D"]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1")
+display_name = "Ranger"
+max_health = 38.0
+move_speed = 4.0
+damage = 13.0
+armor = 0.0
+body_radius = 0.33
+weight = 0.9
+attack_range = 13.0
+windup_time = 0.52
+recover_time = 0.15
+needs_token = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape")

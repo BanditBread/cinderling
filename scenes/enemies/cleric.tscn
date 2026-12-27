@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/cleric.gd" id="1"]
+
+[sub_resource type="CylinderShape3D" id="Shape"]
+height = 1.6
+radius = 0.36
+
+[node name="Cleric" type="CharacterBody3D"]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1")
+display_name = "Cleric"
+max_health = 52.0
+move_speed = 3.1
+damage = 7.0
+armor = 0.0
+body_radius = 0.36
+weight = 1.0
+attack_range = 8.0
+windup_time = 1.0
+recover_time = 0.4
+needs_token = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape")
